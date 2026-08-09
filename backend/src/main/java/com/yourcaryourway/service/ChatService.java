@@ -10,6 +10,7 @@ import com.yourcaryourway.dto.ChatSessionResponse;
 import com.yourcaryourway.dto.CreateSessionRequest;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import lombok.RequiredArgsConstructor;
 
@@ -34,6 +35,16 @@ public class ChatService {
             savedSession.getUserId(),
             savedSession.getStatus()
         );
+    }
+
+    public List<ChatSessionResponse> getAllSessions() {
+        return chatSessionRepository.findAll().stream()
+            .map(session -> new ChatSessionResponse(
+                session.getId(),
+                session.getUserId(),
+                session.getStatus()
+            ))
+            .toList();
     }
     
     /*public ChatMessage save(ChatMessage chatMessage) {
