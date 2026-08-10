@@ -8,6 +8,7 @@ import com.yourcaryourway.repository.ChatMessageRepository;
 import com.yourcaryourway.repository.ChatSessionRepository;
 import com.yourcaryourway.dto.ChatSessionResponse;
 import com.yourcaryourway.dto.CreateSessionRequest;
+import com.yourcaryourway.dto.SendMessageRequest;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -47,7 +48,18 @@ public class ChatService {
             .toList();
     }
     
-    /*public ChatMessage save(ChatMessage chatMessage) {
+    public ChatMessage saveMessage(Long sessionId, SendMessageRequest request) {
 
-    }*/
+        ChatSession session = chatSessionRepository.findById(sessionId).orElseThrow();
+
+        ChatMessage message = ChatMessage.builder()
+            .session(session)
+            .content(request.content())
+            .sender(request.sender())
+            .sendAt(LocalDateTime.now())
+            .build();
+
+        ChatMessage savedMessage = chatMessageRepository.save(message);
+        return savedMessage;
+    }
 }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script
+            src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js">
+    </script>
+</head>
+
+<body>
+    <div class="user-section">
+        <h1>Test chat PoC</h1>
+        <button onclick="selectUser('clientA')">Client A</button>
+        <button onclick="selectUser('clientB')">Client B</button>
+        <button onclick="selectUser('support')">Support</button>
+
+        <p>Utilisateur :<strong id="currentUser">Aucun</strong></p>
+    </div>
+
+    <div id="session-section">
+        <h2>Liste conversation</h2>
+
+        <button id="createSessionButton" onclick="createSession()">Créer une conversation</button>
+        <button onclick="loadSessions()">Actualiser</button>
+
+        <div id="sessions"></div>
+    </div>
+
+    <div id="chat-section">
+        <h2>Conversation</h2>
+        <p> Session ouverte : <strong id="currentSession"> aucun</strong></p>
+        <div id="messages"></div>
+        <input id="messageInput" type="text" placeholder="entrer un message">
+
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+
+<script>
+    
+    let currentUser = null;
+    let currentSessionId = null;
+
+    const users = {
+        clientA: {
+            id: 1,
+            username: "clientA",
+            role: "CLIENT"
+        },
+
+        clientB: {
+            id: 2,
+            username: "clientB",
+            role: "CLIENT"
+        },
+
+        support: {
+            id: 3,
+            username: "support",
+            role: "SUPPORT"
+        }
+    };
+
+    async function selectUser(user) {
+        currentUser = users[user];
+        currentSessionId = null;
+
+        document.getElementById("currentUser").textContent = currentUser.username;
+    }
+
+    async function createSession() {
+        const response = await fetch("/api/chat/sessions",{
+                    method: "POST",
+                    headers: {
+                        "Content-Type":"application/json"
+                    },
+                    body: JSON.stringify({userId:currentUser.username})
+                });
+
+        if (!response.ok) {
+            alert("Erreur creation session");
+            return;
+        }
+        await loadSessions();
+    }
+
+    async function loadSessions() {
+        if (!currentUser) {
+            return;
+        }
+
+        const response =await fetch("/api/chat/sessions");
+        const sessions = await response.json();
+        const container = document.getElementById("sessions");
+        container.innerHTML = "";
+
+        let visibleSessions = sessions
+
+        if (currentUser.role === "CLIENT") {
+            visibleSessions = visibleSessions.filter(
+                    session =>
+                        session.userId
+                        === currentUser.username
+                );
+        }
+
+        console.log("Sessions visibles :", visibleSessions);
+
+        visibleSessions.forEach(session => {
+                const button =document.createElement("button");
+                button.textContent ="Session #"+ session.id+ " - "+ session.userId;
+                button.style.display ="block";
+                button.onclick =function() {openSession(session);
+                };
+                container.appendChild(button);
+            }
+        );
+    }
+
+    function openSession(session) {
+
+        currentSessionId = session.id;
+
+        document.getElementById("currentSession").textContent ="Session #" + session.id + " - " + session.userId;
+        document.getElementById("messages").innerHTML = "";
+    }
+</script>
+
+</body>
+
+</html>
