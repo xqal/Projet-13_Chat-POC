@@ -47,6 +47,16 @@ public class ChatService {
             ))
             .toList();
     }
+
+    public List<ChatSessionResponse> getSessionsByUserId(String userId) {
+        return chatSessionRepository.findByUserId(userId).stream()
+            .map(session -> new ChatSessionResponse(
+                session.getId(),
+                session.getUserId(),
+                session.getStatus()
+            ))
+            .toList();
+    }
     
     public ChatMessage saveMessage(Long sessionId, SendMessageRequest request) {
 

@@ -29,10 +29,16 @@ public class ChatRestController {
         return chatService.createSession(request);
     }
 
-    //Recuperer les sessions
+    // Recuperer les sessions
     @GetMapping("/api/chat/sessions")
     public List<ChatSessionResponse> getAllSessions() {
         return chatService.getAllSessions();
+    }
+
+    // Recuperer sessions du client
+    @GetMapping("/api/chat/sessions/{userId}")
+    public List<ChatSessionResponse> getSessionsByUserId(@PathVariable String userId) {
+        return chatService.getSessionsByUserId(userId);
     }
     
     /*Sauvegarder message dans une session
