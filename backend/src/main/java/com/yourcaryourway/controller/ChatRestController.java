@@ -40,7 +40,13 @@ public class ChatRestController {
     public List<ChatSessionResponse> getSessionsByUserId(@PathVariable String userId) {
         return chatService.getSessionsByUserId(userId);
     }
-    
+
+    // Recuperer messages d'une session
+    @GetMapping("/api/chat/sessions/{sessionId}/messages")
+    public List<ChatMessage> getMessagesBySessionId(@PathVariable Long sessionId) {
+        return chatService.getMessagesBySessionId(sessionId);
+    }
+
     /*Sauvegarder message dans une session
     
     @PostMapping("/api/chat/sessions/{sessionId}/messages")

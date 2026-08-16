@@ -34,7 +34,8 @@ public class ChatService {
         return new ChatSessionResponse(
             savedSession.getId(),
             savedSession.getUserId(),
-            savedSession.getStatus()
+            savedSession.getStatus(),
+            savedSession.getCreatedAt().toString()
         );
     }
 
@@ -43,7 +44,8 @@ public class ChatService {
             .map(session -> new ChatSessionResponse(
                 session.getId(),
                 session.getUserId(),
-                session.getStatus()
+                session.getStatus(),
+                session.getCreatedAt().toString()
             ))
             .toList();
     }
@@ -53,11 +55,16 @@ public class ChatService {
             .map(session -> new ChatSessionResponse(
                 session.getId(),
                 session.getUserId(),
-                session.getStatus()
+                session.getStatus(),
+                session.getCreatedAt().toString()
             ))
             .toList();
     }
     
+    public List<ChatMessage> getMessagesBySessionId(Long sessionId) {
+        return chatMessageRepository.findBySessionIdOrderBySendAtAsc(sessionId);
+    }
+
     public ChatMessage saveMessage(Long sessionId, SendMessageRequest request) {
 
         ChatSession session = chatSessionRepository.findById(sessionId).orElseThrow();

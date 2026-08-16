@@ -25,7 +25,7 @@ public class ChatWsController {
        System.out.println("Message recu: " + request.content() + " utilisateur: " + request.sender());
 
        ChatMessage savedMessage = chatService.saveMessage(sessionId, request);
-       messagingTemplate.convertAndSend("/topic/messages/" + sessionId, savedMessage);
+       messagingTemplate.convertAndSend("/topic/chat/" + sessionId, savedMessage);
    }
 
 }
