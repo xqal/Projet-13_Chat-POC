@@ -1,0 +1,51 @@
+<div class="user-section">
+  <h2>Utilisateur simulé</h2>
+  <button (click)="selectUser(users[0])">Client 1</button>
+  <button (click)="selectUser(users[1])">Client 2</button>
+  <button (click)="selectUser(users[2])">Support</button>
+</div>
+
+<div class="session-section">
+  <h2>Conversations de l'utilisateur : {{ currentUser?.username }}</h2>
+  @if (currentUser?.role === 'CLIENT') {
+    <button id="createSessionButton" (click)="createSession()">Créer une conversation</button>
+  }
+  <button (click)="loadSessions()">Actualiser</button>
+
+  <div class="session-content">
+    @if (sessions$ | async; as sessions) {
+      @for (session of sessions; track session.id) {
+        <div class="session-card">
+        <div>Session : {{ session.id }}</div>
+        <div>Créée le : {{ session.createdAt }}</div>
+        <div>Statut : {{ session.status }}</div>
+        <button (click)="selectSession(session)">Sélectionner</button>
+        </div>
+        } @empty {
+          <p>Aucune conversation trouvée</p>
+        }
+      }
+    </div>
+</div>
+  <div class="chat-section">
+    @if (currentSession) {
+      <h2>Conversation SESSION : {{ currentSession?.id }}</h2>
+      @if (messages$ | async; as messages) {
+        @for (message of messages; track message.id) {
+          <div class="chat-card" [class.chat-card-own]="message.sender === currentUser?.username">
+            <div class="message-bulle">
+              <div class="message-sender">{{ message.sender }}</div>
+              <div class="message-content">{{ message.content }}</div>
+              <div class="message-sendAt">{{ message.sendAt }}</div>
+            </div>
+          </div>
+        } @empty {
+          <p>Aucun message trouvé</p>
+        }
+      }
+      <div class="message-input">
+        <input type="text" placeholder="Écrire un message..." [(ngModel)]="messageContent" />
+        <button (click)="sendMessage()">Envoyer</button>
+      </div>
+    }
+  </div>

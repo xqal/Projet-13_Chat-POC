@@ -1,0 +1,60 @@
+
+.user-section {
+  border: solid 1px #ccc;
+  padding: 15px;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.session-section {
+  border: solid 1px #ccc;
+  padding: 15px;
+  gap: 10px;
+}
+
+.session-content {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.session-card {
+  display: flex;
+  flex-direction: column;
+  border: solid 1px #ccc;
+  padding: 15px;
+  margin-top: 10px;
+
+}
+
+.chat-section {
+  border: solid 1px #ccc;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.message-bulle {
+  max-width: 65%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f0f0f0;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 15px;
+}
+
+.chat-card-own .message-bulle {
+  background: #d9ecff;
+  border-color: #b8d9f5;
+}
+
+.message-sendAt {
+  font-size: 11px;
+  color: #888;
+  text-align: right;
+  margin-top: 4px;
+}
+button {
+  padding: 10px 20px;
+  margin-right: 15px;
+}
